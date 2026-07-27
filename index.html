@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaBridge — El puente entre tu empresa y la tecnología</title>
+<meta name="description" content="NovaBridge: soporte técnico, redes e infraestructura para colegios, centros de salud, pequeñas empresas y hogares.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMEYyRDQ2Ii8+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjAiPgo8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxN0I4QTYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0QzVGRTAiLz4KPC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxwYXRoIGQ9Ik0xNCA0MiBRMzIgMTQgNTAgNDIiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSI2IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGNpcmNsZSBjeD0iMTQiIGN5PSI0MiIgcj0iNC41IiBmaWxsPSIjMTdCOEE2Ii8+CjxjaXJjbGUgY3g9IjUwIiBjeT0iNDIiIHI9IjQuNSIgZmlsbD0iIzRDNUZFMCIvPgo8L3N2Zz4=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0F2D46;
+    --navy-2: #0A2036;
+    --navy-3: #071627;
+    --teal: #17B8A6;
+    --teal-light: #5EE0CE;
+    --indigo: #4C5FE0;
+    --graphite: #1E2328;
+    --mist: #F4F6F8;
+    --mist-2: #E7EBEE;
+    --paper: #FFFFFF;
+    --muted: #6B7178;
+    --display: 'Big Shoulders Display', sans-serif;
+    --body: 'IBM Plex Sans', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --radius: 8px;
+    --radius-lg: 16px;
+    --grad-brand: linear-gradient(135deg, var(--teal) 0%, var(--indigo) 100%);
+    --grad-brand-soft: linear-gradient(135deg, rgba(23,184,166,0.14), rgba(76,95,224,0.14));
+    --grad-mesh:
+      radial-gradient(circle at 12% 12%, rgba(23,184,166,0.22), transparent 42%),
+      radial-gradient(circle at 88% 82%, rgba(76,95,224,0.28), transparent 48%),
+      linear-gradient(165deg, var(--navy) 0%, var(--navy-2) 55%, var(--navy-3) 100%);
+    --grid-pattern:
+      linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    font-family: var(--body);
+    color: var(--graphite);
+    background: var(--paper);
+    line-height: 1.55;
+  }
+  img,svg{ display:block; max-width:100%; }
+  a{ color:inherit; }
+  :focus-visible{ outline: 3px solid var(--teal); outline-offset: 3px; }
+
+  .wrap{ max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+  .mono-label{
+    font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--teal); display:block; margin-bottom: 14px;
+  }
+  h1,h2,h3{ font-family: var(--display); font-weight:800; letter-spacing: -0.01em; line-height:1.02; }
+
+  /* ---------- NAV ---------- */
+  header.site-nav{
+    position: sticky; top:0; z-index: 60;
+    background: rgba(10,32,54,0.78); backdrop-filter: blur(10px) saturate(140%);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  header.site-nav::after{
+    content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px;
+    background: var(--grad-brand); opacity:0.65;
+  }
+  .nav-row{
+    max-width:1140px; margin:0 auto; padding: 16px 28px;
+    display:flex; align-items:center; justify-content: space-between;
+    position:relative;
+  }
+  .logo-mark{ display:flex; align-items:baseline; gap:2px; }
+  .logo-mark .n1{ font-family: var(--display); font-weight:900; font-size:1.4rem; color:#fff; }
+  .logo-mark .n2{
+    font-family: var(--display); font-weight:600; font-size:1.4rem;
+    background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .nav-links{ display:flex; gap: 6px; align-items:center; }
+  .nav-links a{
+    color: #C7D2DB; text-decoration:none; font-size:0.9rem; font-weight:500;
+    padding: 8px 14px; border-radius: var(--radius); transition: color .15s ease, background .15s ease;
+  }
+  .nav-links a:hover{ color:#fff; background: rgba(255,255,255,0.07); }
+  .nav-links a.cta{
+    background: var(--grad-brand); color: #fff !important; font-weight:600;
+    box-shadow: 0 2px 12px rgba(23,184,166,0.25);
+  }
+  .nav-links a.cta:hover{ filter: brightness(1.08); box-shadow: 0 4px 18px rgba(76,95,224,0.4); }
+  .menu-toggle{ display:none; background:none; border:none; cursor:pointer; padding:6px; }
+  .menu-toggle span{ display:block; width:24px; height:2px; background:#fff; margin:5px 0; border-radius:2px; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background: var(--grad-mesh);
+    color: #fff; padding: 78px 0 30px; overflow:hidden; position:relative;
+  }
+  .hero::before{
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background-image: var(--grid-pattern);
+    background-size: 42px 42px;
+    mask-image: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, transparent 75%);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, transparent 75%);
+  }
+  .hero .wrap{ position:relative; z-index:1; }
+  .hero-copy{ max-width: 640px; }
+  .hero h1{ font-size: clamp(2.4rem, 5.2vw, 3.8rem); }
+  .hero h1 em{
+    font-style:normal;
+    background: linear-gradient(100deg, var(--teal-light) 0%, var(--teal) 45%, var(--indigo) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p.lede{
+    font-size: 1.08rem; color:#C7D2DB; max-width: 50ch; margin: 22px 0 32px;
+  }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+
+  @keyframes heroIn{ from{ opacity:0; transform: translateY(16px); } to{ opacity:1; transform:none; } }
+  .hero-copy > *{ opacity:0; animation: heroIn 0.7s cubic-bezier(.2,.7,.3,1) forwards; }
+  .hero-copy > .mono-label{ animation-delay: 0.05s; }
+  .hero-copy > h1{ animation-delay: 0.2s; }
+  .hero-copy > .lede{ animation-delay: 0.4s; }
+  .hero-copy > .hero-ctas{ animation-delay: 0.58s; }
+  @media (prefers-reduced-motion: reduce){
+    .hero-copy > *{ animation:none; opacity:1; transform:none; }
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; text-decoration:none;
+    padding: 13px 26px; border-radius: var(--radius); font-weight:600; font-size:0.95rem;
+    border: 1.5px solid transparent; cursor:pointer;
+    transition: transform .15s ease, box-shadow .2s ease, filter .15s ease, background .15s ease;
+  }
+  .btn-fill{ background: var(--grad-brand); color: #fff; box-shadow: 0 4px 16px rgba(23,184,166,0.25); }
+  .btn-fill:hover{ transform: translateY(-2px); box-shadow: 0 8px 26px rgba(76,95,224,0.4); filter: brightness(1.06); }
+  .btn-line{ border-color: rgba(255,255,255,0.35); color:#fff; }
+  .btn-line:hover{ border-color:#fff; background: rgba(255,255,255,0.08); }
+
+  .bridge-wrap{ margin-top: 44px; }
+  .bridge-wrap svg{ width:100%; height:auto; display:block; }
+  .cable{ stroke: rgba(199,210,219,0.4); stroke-width:1.6; fill:none; }
+  .deck{ stroke: url(#deckGrad); stroke-width: 2.5; fill:none; }
+  .tower{ stroke: rgba(199,210,219,0.55); stroke-width: 3; }
+  .node{ fill: var(--teal); transform-box: fill-box; transform-origin: 50% 50%; transition: transform .15s ease; }
+  .node-ring{
+    fill:none; stroke: var(--teal); stroke-width:1.2; opacity:0.5;
+    transform-box: fill-box; transform-origin: 50% 50%; transition: stroke-width .15s ease;
+  }
+  .node-flash{
+    fill:none; stroke: var(--teal); stroke-width:1.5; opacity:0;
+    transform-box: fill-box; transform-origin: 50% 50%;
+    animation-duration: 3.6s; animation-delay: 2.2s;
+    animation-iteration-count: infinite; animation-timing-function: linear;
+  }
+  .flash-colegios{ animation-name: flash-colegios; }
+  .flash-salud{ animation-name: flash-salud; }
+  .flash-empresas{ animation-name: flash-empresas; }
+  .flash-hogares{ animation-name: flash-hogares; }
+  .node-label{ font-family: var(--mono); font-size: 12px; fill: #9FB3C2; letter-spacing: 0.06em; }
+  .pulse{ fill: #fff; filter: url(#glow); }
+  .pulse-glow{ fill: var(--teal); opacity:0.45; }
+
+  @keyframes drawIn{ from{ stroke-dashoffset: var(--len); } to{ stroke-dashoffset:0; } }
+  @keyframes popIn{ from{ opacity:0; transform: scale(0.2); } to{ opacity:1; transform: scale(1); } }
+  @keyframes fadeUp{ from{ opacity:0; transform: translateY(6px);} to{ opacity:1; transform:none; } }
+  @keyframes travel{
+    0%{ transform: translateX(0); opacity:0; }
+    8%{ opacity:1; }
+    92%{ opacity:1; }
+    100%{ transform: translateX(1000px); opacity:0; }
+  }
+  @keyframes flash-colegios{ 0%,12%,20%,100%{ opacity:0; transform:scale(1); } 16%{ opacity:1; transform:scale(1.9); } }
+  @keyframes flash-salud{ 0%,34%,42%,100%{ opacity:0; transform:scale(1); } 38%{ opacity:1; transform:scale(1.9); } }
+  @keyframes flash-empresas{ 0%,58%,66%,100%{ opacity:0; transform:scale(1); } 62%{ opacity:1; transform:scale(1.9); } }
+  @keyframes flash-hogares{ 0%,80%,88%,100%{ opacity:0; transform:scale(1); } 84%{ opacity:1; transform:scale(1.9); } }
+  @keyframes ping{
+    0%{ opacity:0.55; transform: scale(1); }
+    100%{ opacity:0; transform: scale(2.6); }
+  }
+  @keyframes breathe{
+    0%, 100%{ opacity:0.5; transform: scale(1); }
+    50%{ opacity:0.85; transform: scale(1.12); }
+  }
+
+  .cable, .tower, .deck{
+    stroke-dasharray: var(--len);
+    stroke-dashoffset: var(--len);
+    animation: drawIn 0.9s cubic-bezier(.2,.7,.3,1) forwards;
+    animation-delay: var(--d, 0s);
+  }
+  .node{
+    opacity:0; transform-origin: center; transition: transform .2s ease;
+    animation: popIn 0.55s cubic-bezier(.34,1.56,.64,1) forwards;
+    animation-delay: var(--d, 0s);
+  }
+  .node-ring{
+    opacity:0; transform-origin: center; transition: stroke .2s ease;
+    animation:
+      popIn 0.55s cubic-bezier(.34,1.56,.64,1) forwards var(--d, 0s),
+      breathe 3.2s ease-in-out infinite calc(var(--d, 0s) + 1.1s);
+  }
+  .node-ping{
+    fill:none; stroke: var(--teal); stroke-width: 1.5; opacity:0; transform-origin:center;
+    animation: ping 1s ease-out forwards calc(var(--d, 0s) + 0.5s);
+  }
+  .node-label{
+    opacity:0; animation: fadeUp 0.5s ease-out forwards; animation-delay: var(--d, 0s);
+    transition: fill .2s ease, font-weight .2s ease;
+  }
+  .node-hit{ fill: transparent; cursor: pointer; }
+  g:has(.node-hit:hover) .node{ transform: scale(1.5); }
+  g:has(.node-hit:hover) .node-ring{ stroke: var(--indigo); opacity:0.9 !important; animation-play-state: paused; }
+  g:has(.node-hit:hover) .node-label{ fill: #fff; font-weight: 600; }
+
+  .pulse, .pulse-glow{ animation: travel 3.6s linear infinite; animation-delay: 2.2s; }
+  .pulse-2, .pulse-glow-2{ animation-delay: 4.0s; }
+  .pulse:not(.pulse-2), .pulse-glow:not(.pulse-glow-2){ animation-delay: 2.2s; }
+
+  @media (prefers-reduced-motion: reduce){
+    .cable, .tower, .deck{ animation:none; stroke-dashoffset:0; }
+    .node, .node-ring, .node-label{ animation:none; opacity:1; transform:none; }
+    .node-ping{ animation:none; opacity:0; }
+    .node-flash{ animation:none; opacity:0; }
+    .pulse, .pulse-glow{ animation:none; opacity:0; }
+  }
+
+  /* ---------- QUE HACEMOS ---------- */
+  .section-hacemos{ background: var(--mist); padding: 90px 0; }
+  .section-head{ max-width: 620px; margin-bottom: 46px; }
+  .section-head h2{ font-size: clamp(1.9rem, 3.6vw, 2.6rem); color: var(--navy); }
+  .section-head p{ color: var(--muted); margin-top:14px; font-size:1.02rem; }
+
+  .service-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .service-card{
+    background: var(--paper); border: 1px solid var(--mist-2); border-radius: var(--radius-lg);
+    padding: 26px 24px; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    box-shadow: 0 1px 2px rgba(15,45,70,0.04);
+    position: relative;
+  }
+  .service-card:hover{
+    transform: translateY(-6px);
+    border-color: rgba(23,184,166,0.35);
+    box-shadow: 0 16px 36px rgba(15,45,70,0.12), 0 0 0 1px rgba(23,184,166,0.1);
+  }
+  .service-icon-wrap{
+    width: 46px; height:46px; border-radius: 12px; margin-bottom: 18px;
+    background: var(--grad-brand-soft); border: 1px solid rgba(23,184,166,0.18);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .service-card h3{ font-family: var(--body); font-weight:600; font-size:1.02rem; color: var(--navy); margin-bottom: 8px; }
+  .service-card p{ color: var(--muted); font-size:0.9rem; }
+  .service-card.future{ opacity: 0.75; border-style: dashed; }
+  .future-tag{
+    font-family: var(--mono); font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase;
+    color: #fff; background: var(--grad-brand); border-radius: 20px; padding: 3px 12px;
+    display:inline-block; margin-top: 10px;
+  }
+
+  .why-head{ margin: 56px 0 24px; text-align:center; }
+  .why-head h3{ font-family: var(--display); font-weight:800; font-size: clamp(1.4rem, 2.6vw, 1.8rem); color: var(--navy); }
+  .why-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 18px 40px; }
+  .why-item{ display:flex; gap:14px; align-items:flex-start; }
+  .why-check{
+    flex-shrink:0; width:26px; height:26px; border-radius:50%;
+    background: var(--grad-brand); color:#fff; font-size:0.8rem; font-weight:700;
+    display:flex; align-items:center; justify-content:center; margin-top:2px;
+  }
+  .why-item b{ display:block; font-size:0.98rem; color: var(--navy); font-family: var(--body); font-weight:600; }
+  .why-item span{ font-size:0.88rem; color: var(--muted); }
+
+  /* ---------- QUE NOS MOTIVA ---------- */
+  .section-motiva{ background: var(--grad-mesh); color:#fff; padding: 96px 0; position:relative; overflow:hidden; }
+  .section-motiva::before{
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background-image: var(--grid-pattern); background-size: 42px 42px;
+    mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.5), transparent 70%);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.5), transparent 70%);
+  }
+  .motiva-single{
+    max-width: 760px; margin: 0 auto; text-align:center; position:relative; z-index:1;
+    background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 24px; padding: 56px 48px; backdrop-filter: blur(6px);
+  }
+  .pull-quote{
+    font-family: var(--display); font-weight:700; font-size: clamp(1.9rem, 4vw, 2.7rem);
+    line-height:1.16; color:#fff;
+  }
+  .pull-quote .accent{
+    background: linear-gradient(100deg, var(--teal-light), var(--indigo));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .motiva-copy{ display:flex; flex-direction:column; gap:16px; margin-top: 26px; }
+  .motiva-copy p{ color:#C7D2DB; font-size: 1.02rem; max-width: 58ch; margin: 0 auto; }
+
+  /* ---------- NUESTRO PROCESO ---------- */
+  .section-proceso{ background: var(--paper); padding: 90px 0; }
+  .process-track{
+    display:grid; grid-template-columns: repeat(5, 1fr); gap: 0; position:relative;
+  }
+  .process-track::before{
+    content:''; position:absolute; top:19px; left:10%; right:10%; height:2px;
+    background: var(--grad-brand); opacity:0.35; z-index:0;
+  }
+  .process-step{ text-align:center; padding: 0 12px; position:relative; z-index:1; }
+  .process-node{
+    display:flex; align-items:center; justify-content:center;
+    width:40px; height:40px; border-radius:50%; margin: 0 auto 16px;
+    background: var(--grad-brand); color:#fff; font-family: var(--display); font-weight:700; font-size:1.05rem;
+    box-shadow: 0 4px 14px rgba(23,184,166,0.3);
+  }
+  .process-step b{ display:block; font-family: var(--body); font-weight:600; color: var(--navy); font-size:0.98rem; margin-bottom:6px; }
+  .process-step p{ color: var(--muted); font-size:0.85rem; }
+
+  /* ---------- CONTACTO ---------- */
+  .section-contacto{ background: var(--mist); padding: 90px 0 100px; }
+  .contact-card{
+    background: var(--grad-mesh); border-radius: 28px; padding: 64px 40px;
+    text-align:center; position:relative; overflow:hidden;
+    box-shadow: 0 24px 60px rgba(15,45,70,0.25);
+  }
+  .contact-card::before{
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background-image: var(--grid-pattern); background-size: 42px 42px;
+    mask-image: radial-gradient(circle at 50% 30%, rgba(0,0,0,0.5), transparent 70%);
+    -webkit-mask-image: radial-gradient(circle at 50% 30%, rgba(0,0,0,0.5), transparent 70%);
+  }
+  .contact-card > *{ position:relative; z-index:1; }
+  .section-contacto h2{ font-size: clamp(1.9rem, 3.6vw, 2.6rem); color: #fff; }
+  .section-contacto p{ color: #C7D2DB; max-width: 46ch; margin: 16px auto 34px; font-size:1.02rem; }
+  .contact-ctas{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .btn-dark{ background: #fff; color: var(--navy); }
+  .btn-dark:hover{ transform: translateY(-2px); box-shadow: 0 8px 26px rgba(0,0,0,0.2); }
+  .btn-outline-dark{ border-color: rgba(255,255,255,0.4); color:#fff; }
+  .btn-outline-dark:hover{ background: rgba(255,255,255,0.1); border-color:#fff; }
+
+  /* ---------- FOOTER ---------- */
+  footer.site-footer{
+    background: var(--navy-2); color: #9FB3C2; padding: 30px 0; font-size: 0.85rem;
+    position:relative;
+  }
+  footer.site-footer::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:2px;
+    background: var(--grad-brand); opacity:0.5;
+  }
+  .footer-row{ display:flex; justify-content: space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+  .footer-row a{ color:#C7D2DB; text-decoration:none; margin-left: 18px; }
+  .footer-row a:hover{ color: var(--teal); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px){
+    .service-grid{ grid-template-columns: 1fr 1fr; }
+    .process-track{ grid-template-columns: 1fr 1fr; row-gap: 32px; }
+    .process-track::before{ display:none; }
+  }
+  @media (max-width: 720px){
+    .nav-links{
+      display:none; position:absolute; top:100%; left:0; right:0;
+      background: var(--navy-2); flex-direction:column; padding: 10px 28px 20px; gap:4px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-links.open{ display:flex; }
+    .nav-links a{ padding:12px 4px; }
+    .menu-toggle{ display:block; }
+    .service-grid{ grid-template-columns: 1fr; }
+    .why-grid{ grid-template-columns: 1fr; }
+    .process-track{ grid-template-columns: 1fr; gap: 26px; }
+    .section-hacemos, .section-motiva, .section-contacto, .section-proceso{ padding: 64px 0; }
+    .motiva-single{ padding: 40px 24px; border-radius: 18px; }
+    .contact-card{ padding: 48px 24px; border-radius: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-row">
+    <div class="logo-mark"><span class="n1">Nova</span><span class="n2">Bridge</span></div>
+    <button class="menu-toggle" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#hacemos">Qué hacemos</a>
+      <a href="#motiva">Qué nos motiva</a>
+      <a href="#proceso">Nuestro proceso</a>
+      <a href="#contacto" class="cta">Hablemos</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="mono-label">N-00 · Soporte TI para quienes no tienen un depto TI</span>
+      <h1>Somos el puente entre tu empresa y una tecnología <em>confiable</em>.</h1>
+      <p class="lede">NovaBridge conecta colegios, centros de salud, pequeñas empresas y hogares con soporte informático cercano y preventivo. Creemos en la prevención: mantenemos tu infraestructura para reducir fallas antes de que afecten tu operación.</p>
+      <div class="hero-ctas">
+        <a href="#contacto" class="btn btn-fill">Conversemos ↗</a>
+        <a href="#hacemos" class="btn btn-line">Ver qué hacemos</a>
+      </div>
+    </div>
+
+    <div class="bridge-wrap" aria-hidden="true">
+      <svg viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="glow" x="-200%" y="-200%" width="500%" height="500%">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          <linearGradient id="deckGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#17B8A6"/>
+            <stop offset="100%" stop-color="#4C5FE0"/>
+          </linearGradient>
+        </defs>
+        <line class="tower" x1="180" y1="30" x2="180" y2="230" style="--len:200; --d:0s"/>
+        <line class="tower" x1="1020" y1="30" x2="1020" y2="230" style="--len:200; --d:0.05s"/>
+
+        <line class="cable" x1="180" y1="30" x2="100" y2="230" style="--len:220; --d:0.10s"/>
+        <line class="cable" x1="180" y1="30" x2="187" y2="230" style="--len:205; --d:0.15s"/>
+        <line class="cable" x1="180" y1="30" x2="274" y2="230" style="--len:225; --d:0.20s"/>
+        <line class="cable" x1="180" y1="30" x2="361" y2="230" style="--len:275; --d:0.25s"/>
+        <line class="cable" x1="180" y1="30" x2="448" y2="230" style="--len:340; --d:0.30s"/>
+        <line class="cable" x1="180" y1="30" x2="535" y2="230" style="--len:410; --d:0.35s"/>
+        <line class="cable" x1="180" y1="30" x2="622" y2="230" style="--len:490; --d:0.40s"/>
+
+        <line class="cable" x1="1020" y1="30" x2="1100" y2="230" style="--len:220; --d:0.10s"/>
+        <line class="cable" x1="1020" y1="30" x2="1013" y2="230" style="--len:205; --d:0.15s"/>
+        <line class="cable" x1="1020" y1="30" x2="926" y2="230" style="--len:225; --d:0.20s"/>
+        <line class="cable" x1="1020" y1="30" x2="839" y2="230" style="--len:275; --d:0.25s"/>
+        <line class="cable" x1="1020" y1="30" x2="752" y2="230" style="--len:340; --d:0.30s"/>
+        <line class="cable" x1="1020" y1="30" x2="665" y2="230" style="--len:410; --d:0.35s"/>
+        <line class="cable" x1="1020" y1="30" x2="578" y2="230" style="--len:490; --d:0.40s"/>
+
+        <line class="deck" x1="100" y1="230" x2="1100" y2="230" style="--len:1000; --d:0.55s"/>
+
+        <g style="--d:1.0s">
+          <circle class="node-ping" cx="260" cy="230" r="10"/>
+          <circle class="node-ring" cx="260" cy="230" r="10"/>
+          <circle class="node-flash flash-colegios" cx="260" cy="230" r="10"/>
+          <circle class="node" cx="260" cy="230" r="4.5"/>
+          <text class="node-label" x="260" y="262" text-anchor="middle">COLEGIOS</text>
+          <circle class="node-hit" cx="260" cy="230" r="16"/>
+        </g>
+        <g style="--d:1.15s">
+          <circle class="node-ping" cx="480" cy="230" r="10"/>
+          <circle class="node-ring" cx="480" cy="230" r="10"/>
+          <circle class="node-flash flash-salud" cx="480" cy="230" r="10"/>
+          <circle class="node" cx="480" cy="230" r="4.5"/>
+          <text class="node-label" x="480" y="262" text-anchor="middle">SALUD</text>
+          <circle class="node-hit" cx="480" cy="230" r="16"/>
+        </g>
+        <g style="--d:1.3s">
+          <circle class="node-ping" cx="720" cy="230" r="10"/>
+          <circle class="node-ring" cx="720" cy="230" r="10"/>
+          <circle class="node-flash flash-empresas" cx="720" cy="230" r="10"/>
+          <circle class="node" cx="720" cy="230" r="4.5"/>
+          <text class="node-label" x="720" y="262" text-anchor="middle">EMPRESAS</text>
+          <circle class="node-hit" cx="720" cy="230" r="16"/>
+        </g>
+        <g style="--d:1.45s">
+          <circle class="node-ping" cx="940" cy="230" r="10"/>
+          <circle class="node-ring" cx="940" cy="230" r="10"/>
+          <circle class="node-flash flash-hogares" cx="940" cy="230" r="10"/>
+          <circle class="node" cx="940" cy="230" r="4.5"/>
+          <text class="node-label" x="940" y="262" text-anchor="middle">HOGARES</text>
+          <circle class="node-hit" cx="940" cy="230" r="16"/>
+        </g>
+
+        <circle class="pulse-glow" cx="100" cy="230" r="7"/>
+        <circle class="pulse" cx="100" cy="230" r="3"/>
+        <circle class="pulse-glow pulse-glow-2" cx="100" cy="230" r="7"/>
+        <circle class="pulse pulse-2" cx="100" cy="230" r="3"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="hacemos" class="section-hacemos">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="mono-label" style="color:var(--indigo);">Nodos de servicio</span>
+      <h2>Qué hacemos</h2>
+      <p>Cuatro frentes de trabajo, pensados para que dejes de preocuparte de tu infraestructura tecnológica y vuelvas a preocuparte de tu negocio.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="service-icon-wrap"><svg width="24" height="24" viewBox="0 0 34 34"><circle cx="8" cy="26" r="3.5" fill="#17B8A6"/><circle cx="26" cy="8" r="3.5" fill="#0F2D46"/><line x1="10.5" y1="23.5" x2="23.5" y2="10.5" stroke="#0F2D46" stroke-width="2"/></svg></div>
+        <h3>Soporte técnico</h3>
+        <p>Diagnóstico, mantención preventiva, reparación y asistencia remota para mantener tus equipos funcionando, con tiempos de respuesta definidos por escrito.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap"><svg width="24" height="24" viewBox="0 0 34 34"><circle cx="17" cy="8" r="3.5" fill="#0F2D46"/><circle cx="6" cy="27" r="3.5" fill="#17B8A6"/><circle cx="28" cy="27" r="3.5" fill="#17B8A6"/><line x1="15.3" y1="10.8" x2="8" y2="24.5" stroke="#0F2D46" stroke-width="2"/><line x1="18.7" y1="10.8" x2="26" y2="24.5" stroke="#0F2D46" stroke-width="2"/></svg></div>
+        <h3>Redes</h3>
+        <p>Diseño, instalación y administración de redes cableadas e inalámbricas, sin zonas muertas, para empresas y establecimientos educacionales.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap"><svg width="24" height="24" viewBox="0 0 34 34"><rect x="5" y="6" width="24" height="8" rx="2" fill="#0F2D46"/><rect x="5" y="20" width="24" height="8" rx="2" fill="#17B8A6"/></svg></div>
+        <h3>Infraestructura</h3>
+        <p>Servidores, almacenamiento, impresión, respaldos y administración de recursos tecnológicos, dimensionados al tamaño real del cliente.</p>
+      </div>
+      <div class="service-card future">
+        <div class="service-icon-wrap"><svg width="24" height="24" viewBox="0 0 34 34"><path d="M17 4 L28 9 V17 C28 24 23 28.5 17 30 C11 28.5 6 24 6 17 V9 Z" fill="none" stroke="#4C5FE0" stroke-width="2"/></svg></div>
+        <h3>Ciberseguridad</h3>
+        <p>Evaluaciones de seguridad, revisión de vulnerabilidades y buenas prácticas para proteger la información de tu organización.</p>
+        <span class="future-tag">Servicios en expansión</span>
+      </div>
+    </div>
+
+    <div class="why-head">
+      <h3>¿Por qué elegir NovaBridge?</h3>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <span class="why-check">✓</span>
+        <div><b>Atención cercana</b><span>Hablas con quien resuelve, no con un call center.</span></div>
+      </div>
+      <div class="why-item">
+        <span class="why-check">✓</span>
+        <div><b>Diagnóstico profesional</b><span>Revisamos antes de recomendar cualquier cambio.</span></div>
+      </div>
+      <div class="why-item">
+        <span class="why-check">✓</span>
+        <div><b>Documentación de cada intervención</b><span>Queda registro de qué se hizo y por qué.</span></div>
+      </div>
+      <div class="why-item">
+        <span class="why-check">✓</span>
+        <div><b>Soporte remoto y presencial</b><span>Resolvemos a distancia cuando se puede, en terreno cuando se necesita.</span></div>
+      </div>
+      <div class="why-item">
+        <span class="why-check">✓</span>
+        <div><b>Prevención antes que reparación</b><span>Mantención periódica en vez de solo apagar incendios.</span></div>
+      </div>
+      <div class="why-item">
+        <span class="why-check">✓</span>
+        <div><b>Soluciones a tu tamaño</b><span>El mismo cuidado para un jardín infantil que para una empresa de 20 equipos.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="motiva" class="section-motiva">
+  <div class="wrap motiva-single">
+    <span class="mono-label" style="justify-content:center; display:flex;">Por qué existimos</span>
+    <p class="pull-quote">No queremos ser <span class="accent">los técnicos que arreglan computadores</span>. Queremos convertirnos en el aliado tecnológico de nuestros clientes.</p>
+    <div class="motiva-copy">
+      <p>Nace de ver a colegios, clínicas y pequeñas empresas apagando incendios tecnológicos uno a la vez, sin nadie que se anticipe. Creemos que la tecnología debería sostener el trabajo de las personas, no interrumpirlo.</p>
+      <p>Por eso construimos relaciones de largo plazo, no visitas sueltas: mantención, monitoreo y buenas prácticas, para que el problema se resuelva antes de que exista.</p>
+    </div>
+  </div>
+</section>
+
+<section id="proceso" class="section-proceso">
+  <div class="wrap">
+    <div class="section-head" style="margin: 0 auto 50px; text-align:center; max-width:560px;">
+      <span class="mono-label" style="color:var(--indigo); justify-content:center; display:flex;">Cómo trabajamos</span>
+      <h2>Nuestro proceso</h2>
+      <p>Nada de improvisar en terreno. Cada trabajo sigue los mismos cinco pasos, documentados de principio a fin.</p>
+    </div>
+    <div class="process-track">
+      <div class="process-step">
+        <span class="process-node">1</span>
+        <b>Diagnóstico</b>
+        <p>Revisamos el estado real antes de proponer nada.</p>
+      </div>
+      <div class="process-step">
+        <span class="process-node">2</span>
+        <b>Evaluación</b>
+        <p>Priorizamos lo urgente de lo importante.</p>
+      </div>
+      <div class="process-step">
+        <span class="process-node">3</span>
+        <b>Propuesta</b>
+        <p>Plan claro, con alcance y valor por escrito.</p>
+      </div>
+      <div class="process-step">
+        <span class="process-node">4</span>
+        <b>Implementación</b>
+        <p>Ejecutamos con el menor impacto posible en tu operación.</p>
+      </div>
+      <div class="process-step">
+        <span class="process-node">5</span>
+        <b>Seguimiento</b>
+        <p>Mantención y monitoreo, no solo la visita inicial.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="section-contacto">
+  <div class="wrap">
+    <div class="contact-card">
+      <span class="mono-label" style="color:var(--teal-light); justify-content:center; display:flex;">Hablemos</span>
+      <h2>Solicita un diagnóstico, sin costo inicial</h2>
+      <p>Cada intervención queda documentada y cada mejora tiene un propósito: que la tecnología deje de preocuparte y empiece a sostener el crecimiento de tu organización.</p>
+      <div class="contact-ctas">
+        <a href="mailto:NovaBridges2026@outlook.com" class="btn btn-dark">Escribir un correo</a>
+        <a href="https://wa.me/56920640998" class="btn btn-outline-dark" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <span>© 2026 NovaBridge. El puente entre tu empresa y la tecnología.</span>
+    <span>
+      <a href="#hacemos">Qué hacemos</a>
+      <a href="#motiva">Qué nos motiva</a>
+      <a href="#contacto">Contacto</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+</script>
+
+</body>
+</html>
