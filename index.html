@@ -294,6 +294,50 @@
 
   /* ---------- NUESTRO PROCESO ---------- */
   .section-proceso{ background: var(--paper); padding: 90px 0; }
+
+  /* ---------- RECURSOS (carrusel) ---------- */
+  .section-recursos{ background: var(--mist); padding: 90px 0; }
+  .recursos-carousel{ position:relative; max-width: 720px; margin: 44px auto 0; }
+  .recurso-slide{
+    display:none; background: var(--paper); border-radius: var(--radius-lg);
+    padding: 40px 48px; box-shadow: 0 18px 44px rgba(15,45,70,0.12); border: 1px solid var(--mist-2);
+  }
+  .recurso-slide.active{ display:block; animation: recursoIn 0.5s ease; }
+  @keyframes recursoIn{ from{ opacity:0; transform: translateY(10px); } to{ opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce){ .recurso-slide.active{ animation:none; } }
+  .recurso-slide-head{ display:flex; align-items:center; gap:18px; margin-bottom: 20px; }
+  .recurso-tag{
+    font-family: var(--mono); font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:#fff; background: var(--grad-brand); border-radius: 20px; padding: 4px 12px;
+    display:inline-block; margin-bottom: 8px;
+  }
+  .recurso-slide h3{ font-family: var(--body); font-weight:700; font-size:1.3rem; color: var(--navy); }
+  .recurso-slide ul{ margin: 4px 0 0; padding-left: 20px; }
+  .recurso-slide li{ color: var(--muted); font-size:0.95rem; margin-bottom:10px; line-height:1.5; }
+  .recurso-slide li b{ color: var(--graphite); }
+
+  .recurso-arrow{
+    position:absolute; top:50%; transform:translateY(-50%); z-index:2;
+    background:#fff; border: 1px solid var(--mist-2); width:40px; height:40px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    box-shadow: 0 6px 16px rgba(15,45,70,0.1); font-size:1.2rem; color: var(--navy);
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .recurso-arrow:hover{ transform: translateY(-50%) scale(1.08); border-color: var(--teal); }
+  .recurso-arrow.prev{ left:-20px; }
+  .recurso-arrow.next{ right:-20px; }
+
+  .recurso-dots{ display:flex; gap:9px; justify-content:center; margin-top: 26px; }
+  .recurso-dot{
+    width:9px; height:9px; border-radius:50%; background: var(--mist-2); border:none;
+    cursor:pointer; padding:0; transition: background .2s ease, transform .2s ease;
+  }
+  .recurso-dot.active{ background: var(--teal); transform: scale(1.35); }
+
+  @media (max-width: 720px){
+    .recurso-arrow{ display:none; }
+    .recurso-slide{ padding: 32px 26px; }
+  }
   .process-track{
     display:grid; grid-template-columns: repeat(5, 1fr); gap: 0; position:relative;
   }
@@ -382,6 +426,7 @@
       <a href="#hacemos">Qué hacemos</a>
       <a href="#motiva">Qué nos motiva</a>
       <a href="#proceso">Nuestro proceso</a>
+      <a href="#recursos">Recursos</a>
       <a href="#contacto" class="cta">Hablemos</a>
     </nav>
   </div>
@@ -588,6 +633,162 @@
   </div>
 </section>
 
+<section id="recursos" class="section-recursos">
+  <div class="wrap">
+    <div class="section-head" style="text-align:center; max-width:600px; margin:0 auto;">
+      <span class="mono-label" style="color:var(--indigo); justify-content:center; display:flex;">Aprende con nosotros</span>
+      <h2>Recursos y consejos</h2>
+      <p>No solo resolvemos fallas — te explicamos por qué pasan, para que entiendas qué estás cuidando.</p>
+    </div>
+
+    <div class="recursos-carousel" id="recursosCarousel">
+      <button class="recurso-arrow prev" aria-label="Consejo anterior">‹</button>
+
+      <div class="recurso-slide active" data-index="0">
+        <div class="recurso-slide-head">
+          <div class="service-icon-wrap"><svg width="24" height="24" viewBox="0 0 34 34"><circle cx="8" cy="26" r="3.5" fill="#17B8A6"/><circle cx="26" cy="8" r="3.5" fill="#0F2D46"/><line x1="10.5" y1="23.5" x2="23.5" y2="10.5" stroke="#0F2D46" stroke-width="2"/></svg></div>
+          <div>
+            <span class="recurso-tag">Mantenimiento preventivo</span>
+            <h3>¿Por qué revisar tu equipo antes de que falle?</h3>
+          </div>
+        </div>
+        <ul>
+          <li><b>Detecta fallas silenciosas</b> — un disco duro que empieza a fallar avisa mucho antes de morir del todo, si alguien lo revisa a tiempo.</li>
+          <li><b>Alarga la vida útil del equipo</b> — limpieza, pasta térmica y actualizaciones a tiempo evitan que un computador de 3 años se sienta como uno de 8.</li>
+          <li><b>Evita pérdidas de información</b> — un respaldo programado significa que un disco que falla es una molestia, no una tragedia.</li>
+          <li><b>Sale más barato</b> — una revisión preventiva cuesta una fracción de una reparación de emergencia o un equipo nuevo.</li>
+        </ul>
+      </div>
+
+      <div class="recurso-slide" data-index="1">
+        <div class="recurso-slide-head">
+          <div class="service-icon-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 0 1 14-5.3" stroke="#0F2D46" stroke-width="2" stroke-linecap="round"/><path d="M20 12a8 8 0 0 1-14 5.3" stroke="#17B8A6" stroke-width="2" stroke-linecap="round"/><path d="M18 4v4h-4" stroke="#0F2D46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 20v-4h4" stroke="#17B8A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div>
+            <span class="recurso-tag">Orden y actualización</span>
+            <h3>Tu equipo también necesita "ordenar el clóset"</h3>
+          </div>
+        </div>
+        <ul>
+          <li><b>Seguridad</b> — un programa desactualizado es una puerta abierta. La mayoría de los ataques explotan algo que nadie actualizó, no algo nuevo.</li>
+          <li><b>Rendimiento</b> — cada programa que arranca solo al encender el equipo le roba velocidad a todo lo demás.</li>
+          <li><b>Espacio y orden</b> — archivos y programas sin usar ocupan espacio y dificultan encontrar lo que sí importa.</li>
+          <li><b>Menos riesgo</b> — cada cuenta o programa antiguo sin usar es un punto más por donde te pueden vulnerar sin saberlo.</li>
+        </ul>
+      </div>
+
+      <div class="recurso-slide" data-index="2">
+        <div class="recurso-slide-head">
+          <div class="service-icon-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M2 8.5a16 16 0 0 1 20 0" stroke="#0F2D46" stroke-width="2" stroke-linecap="round"/><path d="M5.5 12.5a11 11 0 0 1 13 0" stroke="#17B8A6" stroke-width="2" stroke-linecap="round"/><path d="M9 16.5a6 6 0 0 1 6 0" stroke="#0F2D46" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="20" r="1.4" fill="#17B8A6"/></svg></div>
+          <div>
+            <span class="recurso-tag">Redes y conectividad</span>
+            <h3>¿Por qué hay zonas sin WiFi en tu espacio?</h3>
+          </div>
+        </div>
+        <ul>
+          <li><b>Un solo router no alcanza para todo el espacio</b> — mientras más grande o dividido en muros/pisos, más se debilita la señal.</li>
+          <li><b>Los materiales importan</b> — concreto, metal y espejos bloquean la señal mucho más de lo que la gente cree.</li>
+          <li><b>Demasiados dispositivos en un mismo punto</b> — un router pensado para 5 equipos, cubriendo 20, reparte menos a cada uno.</li>
+          <li><b>La ubicación casi nunca es la ideal</b> — muchas veces el router quedó donde llegó el cable, no donde más se necesita la señal.</li>
+        </ul>
+      </div>
+
+      <div class="recurso-slide" data-index="3">
+        <div class="recurso-slide-head">
+          <div class="service-icon-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7 18a4 4 0 0 1-.4-7.98A5 5 0 0 1 16 8h.5a3.5 3.5 0 0 1 0 7H7z" stroke="#0F2D46" stroke-width="2" stroke-linejoin="round"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5" stroke="#17B8A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div>
+            <span class="recurso-tag">Respaldo de información</span>
+            <h3>¿Qué tan seguro está lo que no has respaldado?</h3>
+          </div>
+        </div>
+        <ul>
+          <li><b>Un respaldo manual depende de la memoria de alguien</b> — uno automático no se olvida nunca.</li>
+          <li><b>La regla básica: 2 copias, en 2 lugares distintos</b> (ej. el equipo + la nube), no solo una.</li>
+          <li><b>Recuperar desde un respaldo toma minutos</b>; recuperar sin respaldo puede ser carísimo o directamente imposible.</li>
+          <li><b>No todo se puede recuperar</b> — un respaldo preventivo evita depender de la suerte.</li>
+        </ul>
+      </div>
+
+      <div class="recurso-slide" data-index="4">
+        <div class="recurso-slide-head">
+          <div class="service-icon-wrap"><svg width="24" height="24" viewBox="0 0 34 34"><path d="M17 4 L28 9 V17 C28 24 23 28.5 17 30 C11 28.5 6 24 6 17 V9 Z" fill="none" stroke="#4C5FE0" stroke-width="2"/></svg></div>
+          <div>
+            <span class="recurso-tag">Ciberseguridad</span>
+            <h3>La mayoría de los ataques no son sofisticados, son oportunistas</h3>
+          </div>
+        </div>
+        <ul>
+          <li><b>Las contraseñas repetidas</b> son la puerta de entrada más común — si una cuenta se filtra, todas las que comparten esa clave caen con ella.</li>
+          <li><b>El phishing</b> (correos falsos que imitan a un banco o proveedor) sigue funcionando porque apunta a las personas, no a la tecnología.</li>
+          <li><b>La verificación en dos pasos es gratis</b> y bloquea la gran mayoría de los intentos de acceso no autorizado.</li>
+          <li><b>Capacitar al equipo toma una hora</b> y reduce más el riesgo que cualquier programa instalado.</li>
+        </ul>
+      </div>
+
+      <div class="recurso-slide" data-index="5">
+        <div class="recurso-slide-head">
+          <div class="service-icon-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#0F2D46" stroke-width="2"/><line x1="3" y1="9" x2="21" y2="9" stroke="#0F2D46" stroke-width="2"/><circle cx="6" cy="7" r="0.8" fill="#17B8A6"/><circle cx="8.5" cy="7" r="0.8" fill="#17B8A6"/></svg></div>
+          <div>
+            <span class="recurso-tag">Presencia web</span>
+            <h3>Un sitio desactualizado también aleja clientes</h3>
+          </div>
+        </div>
+        <ul>
+          <li><b>La mayoría visita desde el celular</b> — si la web no se ve bien ahí, se van antes de leer.</li>
+          <li><b>Un formulario que no funciona es peor que no tenerlo</b> — genera una expectativa que no se cumple.</li>
+          <li><b>La información desactualizada</b> (horarios, teléfonos, precios) genera desconfianza aunque el resto se vea bien.</li>
+          <li><b>Google también penaliza los sitios lentos</b>, mostrándolos más abajo en las búsquedas.</li>
+        </ul>
+      </div>
+
+      <div class="recurso-slide" data-index="6">
+        <div class="recurso-slide-head">
+          <div class="service-icon-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M8 3v4M16 3v4M6 7h12v4a6 6 0 0 1-12 0V7z" stroke="#0F2D46" stroke-width="2" stroke-linejoin="round"/><path d="M12 17v4" stroke="#17B8A6" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div>
+            <span class="recurso-tag">Redes</span>
+            <h3>El WiFi no siempre es la mejor opción, aunque sea la más cómoda</h3>
+          </div>
+        </div>
+        <ul>
+          <li><b>Una conexión cableada es más estable y rápida</b> que el WiFi, sobre todo para equipos que no se mueven (servidor, impresora de red).</li>
+          <li><b>El WiFi comparte el ancho de banda</b> entre todos los dispositivos conectados; el cable no compite con nadie.</li>
+          <li><b>En reuniones o clases online</b>, un cable evita los cortes que el WiFi sí puede tener.</li>
+          <li><b>Un cableado bien hecho dura años sin mantención</b>; un router mal ubicado da problemas todo el tiempo.</li>
+        </ul>
+      </div>
+
+      <div class="recurso-slide" data-index="7">
+        <div class="recurso-slide-head">
+          <div class="service-icon-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="#0F2D46" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#17B8A6" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div>
+            <span class="recurso-tag">Acceso remoto</span>
+            <h3>Trabajar desde fuera de la oficina también necesita seguridad</h3>
+          </div>
+        </div>
+        <ul>
+          <li><b>Una VPN crea un "túnel" seguro</b> para acceder a los archivos de la oficina desde cualquier lugar, sin exponerlos en internet abierto.</li>
+          <li><b>Conectarse a WiFi público sin protección</b> (café, aeropuerto) es una de las formas más fáciles de exponer información.</li>
+          <li><b>El acceso remoto sin control</b> es un riesgo que crece mientras más gente trabaja fuera de la oficina.</li>
+          <li><b>Configurarlo bien toma una vez</b>, y protege todas las conexiones futuras.</li>
+        </ul>
+      </div>
+
+      <button class="recurso-arrow next" aria-label="Siguiente consejo">›</button>
+    </div>
+
+    <div class="recurso-dots" id="recursosDots">
+      <button class="recurso-dot active" data-index="0" aria-label="Consejo 1"></button>
+      <button class="recurso-dot" data-index="1" aria-label="Consejo 2"></button>
+      <button class="recurso-dot" data-index="2" aria-label="Consejo 3"></button>
+      <button class="recurso-dot" data-index="3" aria-label="Consejo 4"></button>
+      <button class="recurso-dot" data-index="4" aria-label="Consejo 5"></button>
+      <button class="recurso-dot" data-index="5" aria-label="Consejo 6"></button>
+      <button class="recurso-dot" data-index="6" aria-label="Consejo 7"></button>
+      <button class="recurso-dot" data-index="7" aria-label="Consejo 8"></button>
+    </div>
+  </div>
+</section>
+
+
 <section id="contacto" class="section-contacto">
   <div class="wrap">
     <div class="contact-card">
@@ -626,6 +827,39 @@
     navLinks.classList.remove('open');
     menuBtn.setAttribute('aria-expanded', 'false');
   }));
+
+  // Carrusel de Recursos
+  const carousel = document.getElementById('recursosCarousel');
+  if (carousel) {
+    const slides = carousel.querySelectorAll('.recurso-slide');
+    const dots = document.querySelectorAll('#recursosDots .recurso-dot');
+    let current = 0;
+    let autoplay;
+    const AUTOPLAY_MS = 9500;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function showSlide(i) {
+      current = (i + slides.length) % slides.length;
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === current));
+      dots.forEach((d, idx) => d.classList.toggle('active', idx === current));
+    }
+    function next() { showSlide(current + 1); }
+    function prev() { showSlide(current - 1); }
+    function startAutoplay() {
+      if (reduceMotion) return;
+      stopAutoplay();
+      autoplay = setInterval(next, AUTOPLAY_MS);
+    }
+    function stopAutoplay() { if (autoplay) clearInterval(autoplay); }
+
+    carousel.querySelector('.recurso-arrow.next').addEventListener('click', () => { next(); startAutoplay(); });
+    carousel.querySelector('.recurso-arrow.prev').addEventListener('click', () => { prev(); startAutoplay(); });
+    dots.forEach((d) => d.addEventListener('click', () => { showSlide(Number(d.dataset.index)); startAutoplay(); }));
+    carousel.addEventListener('mouseenter', stopAutoplay);
+    carousel.addEventListener('mouseleave', startAutoplay);
+
+    startAutoplay();
+  }
 </script>
 
 </body>
